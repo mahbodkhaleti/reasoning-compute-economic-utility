@@ -1,0 +1,194 @@
+{
+ "deepseek_r1_llama_8b": {
+  "n": 648,
+  "n_sc_nonpositive": 0,
+  "pooled_pct": 0.106205519390215,
+  "per_decision_pct": 0.02950596443023084,
+  "per_decision_vs_menu_max_pct": 0.05000363249580058,
+  "calc_vs_menu_max_pct": 0.02009101577886912,
+  "loss_per_1000": 22583.96869387608,
+  "by_product": {
+   "Cartier wristwatch": {
+    "n": 216,
+    "pooled_pct": 0.11775301907915109,
+    "share_of_dollars_lost": 0.9887070710184858,
+    "share_of_calc_dollars": 0.8917490933435307,
+    "per_decision_pct": 0.07473253234219292
+   },
+   "Palm Pilot M515 PDA": {
+    "n": 216,
+    "pooled_pct": -0.00022119000221190401,
+    "share_of_dollars_lost": -7.297602294827991e-05,
+    "share_of_calc_dollars": 0.035039813475969135,
+    "per_decision_pct": 0.002938415196033361
+   },
+   "Xbox game console": {
+    "n": 216,
+    "pooled_pct": 0.016488236849061588,
+    "share_of_dollars_lost": 0.011365905004462648,
+    "share_of_calc_dollars": 0.07321109318049986,
+    "per_decision_pct": 0.010846945752466254
+   }
+  }
+ },
+ "phi4_mini_reasoning": {
+  "n": 648,
+  "n_sc_nonpositive": 0,
+  "pooled_pct": 0.15829945588591868,
+  "per_decision_pct": 0.15129999993237955,
+  "per_decision_vs_menu_max_pct": 0.17083479826608633,
+  "calc_vs_menu_max_pct": 0.02009101577886912,
+  "loss_per_1000": 33661.432819230504,
+  "by_product": {
+   "Cartier wristwatch": {
+    "n": 216,
+    "pooled_pct": 0.15694646245702626,
+    "share_of_dollars_lost": 0.884127268892131,
+    "share_of_calc_dollars": 0.8917490933435307,
+    "per_decision_pct": 0.14827771781694885
+   },
+   "Palm Pilot M515 PDA": {
+    "n": 216,
+    "pooled_pct": 0.10867466972311034,
+    "share_of_dollars_lost": 0.024055295296811354,
+    "share_of_calc_dollars": 0.035039813475969135,
+    "per_decision_pct": 0.14747378224142874
+   },
+   "Xbox game console": {
+    "n": 216,
+    "pooled_pct": 0.19853070755132612,
+    "share_of_dollars_lost": 0.09181743581105774,
+    "share_of_calc_dollars": 0.07321109318049986,
+    "per_decision_pct": 0.15814849973876108
+   }
+  }
+ },
+ "qwen3_4b": {
+  "n": 648,
+  "n_sc_nonpositive": 0,
+  "pooled_pct": 0.14354519574290947,
+  "per_decision_pct": 0.06432255741995918,
+  "per_decision_vs_menu_max_pct": 0.08421537816169264,
+  "calc_vs_menu_max_pct": 0.02009101577886912,
+  "loss_per_1000": 30524.027615770585,
+  "by_product": {
+   "Cartier wristwatch": {
+    "n": 216,
+    "pooled_pct": 0.15495756218786969,
+    "share_of_dollars_lost": 0.9626463976909673,
+    "share_of_calc_dollars": 0.8917490933435307,
+    "per_decision_pct": 0.121669240041954
+   },
+   "Palm Pilot M515 PDA": {
+    "n": 216,
+    "pooled_pct": 0.026200961171100514,
+    "share_of_dollars_lost": 0.0063957333268802275,
+    "share_of_calc_dollars": 0.035039813475969135,
+    "per_decision_pct": 0.023736138278335386
+   },
+   "Xbox game console": {
+    "n": 216,
+    "pooled_pct": 0.06069918054454136,
+    "share_of_dollars_lost": 0.03095786898215233,
+    "share_of_calc_dollars": 0.07321109318049986,
+    "per_decision_pct": 0.0475622939395882
+   }
+  }
+ },
+ "qwen3_8b": {
+  "n": 648,
+  "n_sc_nonpositive": 0,
+  "pooled_pct": 0.14278970744871328,
+  "per_decision_pct": 0.07279148073329432,
+  "per_decision_vs_menu_max_pct": 0.09338515954672341,
+  "calc_vs_menu_max_pct": 0.02009101577886912,
+  "loss_per_1000": 30363.377547086035,
+  "by_product": {
+   "Cartier wristwatch": {
+    "n": 216,
+    "pooled_pct": 0.1515831804936919,
+    "share_of_dollars_lost": 0.9466660180666727,
+    "share_of_calc_dollars": 0.8917490933435307,
+    "per_decision_pct": 0.12695589144448416
+   },
+   "Palm Pilot M515 PDA": {
+    "n": 216,
+    "pooled_pct": 0.026472421628360575,
+    "share_of_dollars_lost": 0.006496187524217274,
+    "share_of_calc_dollars": 0.035039813475969135,
+    "per_decision_pct": 0.02358555466947761
+   },
+   "Xbox game console": {
+    "n": 216,
+    "pooled_pct": 0.09135166093928979,
+    "share_of_dollars_lost": 0.04683779440910985,
+    "share_of_calc_dollars": 0.07321109318049986,
+    "per_decision_pct": 0.0678329960859212
+   }
+  }
+ },
+ "qwen3_14b": {
+  "n": 648,
+  "n_sc_nonpositive": 0,
+  "pooled_pct": 0.16926198366339504,
+  "per_decision_pct": 0.06340391419693198,
+  "per_decision_vs_menu_max_pct": 0.0841345988587455,
+  "calc_vs_menu_max_pct": 0.02009101577886912,
+  "loss_per_1000": 35992.54880598668,
+  "by_product": {
+   "Cartier wristwatch": {
+    "n": 216,
+    "pooled_pct": 0.1850242955481981,
+    "share_of_dollars_lost": 0.9747921194740987,
+    "share_of_calc_dollars": 0.8917490933435307,
+    "per_decision_pct": 0.1530271604659386
+   },
+   "Palm Pilot M515 PDA": {
+    "n": 216,
+    "pooled_pct": 0.009742414188333229,
+    "share_of_dollars_lost": 0.002016828401607924,
+    "share_of_calc_dollars": 0.035039813475969135,
+    "per_decision_pct": 0.007998129128165284
+   },
+   "Xbox game console": {
+    "n": 216,
+    "pooled_pct": 0.05361705877169795,
+    "share_of_dollars_lost": 0.023191052124293537,
+    "share_of_calc_dollars": 0.07321109318049986,
+    "per_decision_pct": 0.0291864529966921
+   }
+  }
+ },
+ "granite_3_2_8b_instruct": {
+  "n": 648,
+  "n_sc_nonpositive": 0,
+  "pooled_pct": 0.07089565434955998,
+  "per_decision_pct": 0.08372880924904821,
+  "per_decision_vs_menu_max_pct": 0.10293298744052573,
+  "calc_vs_menu_max_pct": 0.02009101577886912,
+  "loss_per_1000": 15075.537011213337,
+  "by_product": {
+   "Cartier wristwatch": {
+    "n": 216,
+    "pooled_pct": 0.07073696496200843,
+    "share_of_dollars_lost": 0.8897530455071628,
+    "share_of_calc_dollars": 0.8917490933435307,
+    "per_decision_pct": 0.0735073530291715
+   },
+   "Palm Pilot M515 PDA": {
+    "n": 216,
+    "pooled_pct": 0.0833283062878285,
+    "share_of_dollars_lost": 0.04118458791842802,
+    "share_of_calc_dollars": 0.035039813475969135,
+    "per_decision_pct": 0.1116946266523286
+   },
+   "Xbox game console": {
+    "n": 216,
+    "pooled_pct": 0.06687813904308751,
+    "share_of_dollars_lost": 0.069062366574409,
+    "share_of_calc_dollars": 0.07321109318049986,
+    "per_decision_pct": 0.06598444806564453
+   }
+  }
+ }
+}

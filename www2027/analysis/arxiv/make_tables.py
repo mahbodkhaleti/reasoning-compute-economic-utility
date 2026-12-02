@@ -100,15 +100,29 @@ table("tab_an_split", "lc cccc cccc", "& & \\multicolumn{4}{c}{Open block} & \\m
       "tab:ansplit", star=True, size="\\footnotesize")
 
 # ---- wrong bids: highest-bid share, sampling, surplus
-EC = J("followup/econ_surplus_pct.json"); SA = J("followup/sampled_highest.json")
+EC = J("followup/econ_surplus_pct.json"); SA = J("followup/sampled_highest.json"); EL = J("followup/econ_loss_measures.json")
 rows = []
 for m in M:
-    o = DO["models"][m]; c = DC["models"][m]; e = EC[m]
+    o = DO["models"][m]; c = DC["models"][m]; e = EC[m]; l = EL[m]
+    assert abs(l["pooled_pct"] - e["loss_pct"]) < 1e-9
     rows.append(" & ".join([LAB[m], str(o["n_wrong"]), P(o["highest_share_of_wrong"]), P(o["highest_chance"]), P(c["highest_share_of_wrong"]), P(SA[f"stochastic|{m}"]["highest_share"]),
-                            P(AN0["auctionnet"][m]["highest_share_wrong768"]), P(e["loss_pct"]), f"{e['loss_per_1000']/1000:.1f}", P(e["share_loss_from_highest"])]))
-table("tab_wrong", "lccccccccc", "Model & Wrong & Highest & Chance & Closed & Sampled & AuctionNet & Loss & \\$k/1{,}000 & From highest", rows,
-      "Wrong answers at 768 tokens and their cost on eBay. Wrong: number of the 648 answers that differ from the calculator. Highest: share of wrong answers that are the menu's highest bid (\\%), against the share expected if a wrong answer were a uniformly random non-calculator option (Chance). Closed: same share with the closed-block readout. Sampled: temperature 0.6, top-$p$ 0.95, five seeds. AuctionNet: same share on the second market. Loss: pay-your-bid surplus lost relative to the calculator's bids, as \\% of the calculator's surplus and in thousands of dollars per 1,000 decisions. From highest: share of that loss due to answers that are the highest bid (\\%).",
-      "tab:wrong", star=True, size="\\footnotesize")
+                            P(AN0["auctionnet"][m]["highest_share_wrong768"]), P(l["per_decision_pct"]), P(e["loss_pct"]), f"{e['loss_per_1000']/1000:.1f}", P(e["share_loss_from_highest"])]))
+table("tab_wrong", "lcccccccccc", "Model & Wrong & Highest & Chance & Closed & Sampled & AuctionNet & Loss/dec. & Pooled & \\$k/1{,}000 & From highest", rows,
+      "Wrong answers at 768 tokens and their cost on eBay. Wrong: number of the 648 answers that differ from the calculator. Highest: share of wrong answers that are the menu's highest bid (\\%), against the share expected if a wrong answer were a uniformly random non-calculator option (Chance). Closed: same share with the closed-block readout. Sampled: temperature 0.6, top-$p$ 0.95, five seeds. AuctionNet: same share on the second market. The last four columns give the pay-your-bid surplus lost relative to the calculator's bids. Loss/dec.: loss as \\% of the calculator's surplus in each decision, averaged over decisions (the weighting of the gap recovered). Pooled: dollars lost over all 648 decisions as \\% of the calculator's total dollars; this is dollar-weighted, so Cartier, with 89\\% of the calculator's dollars, dominates it (Table~\\ref{tab:lossprod}). \\$k/1,000: thousands of dollars lost per 1,000 decisions. From highest: share of the pooled dollar loss due to answers that are the highest bid (\\%). The two loss columns rank the models differently.",
+      "tab:wrong", star=True, size="\\footnotesize", sep="3.2pt")
+
+# ---- surplus loss by product (appendix)
+PRODS = [("Cartier wristwatch", "Cartier"), ("Palm Pilot M515 PDA", "Palm Pilot"), ("Xbox game console", "Xbox")]
+rows = []
+for m in M:
+    b = EL[m]["by_product"]
+    rows.append(" & ".join([LAB[m]] + [P(b[p]["per_decision_pct"]) for p, _ in PRODS] + [P(b[p]["pooled_pct"]) for p, _ in PRODS]
+                           + [P(b["Cartier wristwatch"]["share_of_dollars_lost"])]))
+table("tab_loss_product", "lccccccc",
+      "& \\multicolumn{3}{c}{Loss/dec. (\\%)} & \\multicolumn{3}{c}{Pooled (\\%)} & \\\\ \\cmidrule(lr){2-4}\\cmidrule(lr){5-7} Model & " + " & ".join(n for _, n in PRODS) + " & " + " & ".join(n for _, n in PRODS) + " & Cartier share of \\$ lost",
+      rows,
+      "Pay-your-bid surplus loss at 768 tokens on eBay by product (216 decisions per product and model). Loss/dec.: loss as \\% of the calculator's surplus in each decision, averaged. Pooled: dollars lost as \\% of the calculator's dollars within the product. Last column: Cartier's share of each model's total dollars lost (\\%). Cartier holds " + P(EL[M[0]]["by_product"]["Cartier wristwatch"]["share_of_calc_dollars"]) + "\\% of the calculator's dollars.",
+      "tab:lossprod", pos="h!")
 
 # ---- regression tables
 R5 = J("rev25/r5_passover_regression.json"); RAR = RA["regression"]
@@ -129,7 +143,7 @@ rows = []
 for key, lab in (("ebay_deepseek_qwen", "eBay, DeepSeek-8B and Qwen"), ("ebay_all", "eBay, all models"), ("auctionnet_deepseek_qwen", "AuctionNet, DeepSeek-8B and Qwen"), ("auctionnet_all", "AuctionNet, all models")):
     d = PS[key]; rows.append(f"{lab} & {d['n_wrong']} & {ORf(d['high'])} & {ORf(d['first'])} & {ORf(d['last'])}")
 table("tab_possize", "lcccc", "Sample & Wrong answers & Highest bid & Listed first & Listed last", rows,
-      "Size or position? Conditional logit over the non-calculator options of each wrong 768-token answer, odds ratios [95\\% scenario-bootstrap interval]. Option order is randomised, so position is independent of size.",
+      "Size or position? Conditional logit over the non-calculator options of each wrong 768-token answer, odds ratios [95\\% scenario-bootstrap interval]. Option order is randomized, so position is independent of size.",
       "tab:possize", size="\\footnotesize")
 
 # ---- audit
