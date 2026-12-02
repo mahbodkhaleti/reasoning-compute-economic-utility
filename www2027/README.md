@@ -12,6 +12,7 @@ No GPU is needed to reproduce the numbers in the paper from the saved decisions.
 bash www2027/setup_paths.sh          # points /tmp/www2027 at this folder, links raw eBay traces
 pip install numpy pandas scipy statsmodels matplotlib
 cd /tmp/www2027/analysis/rev25 && python ../followup/econ_surplus_pct.py
+cd /tmp/www2027/analysis/rev25 && python ../followup/econ_loss_measures.py
 cd /tmp/www2027/analysis/auctionnet && python an_overnight_analysis.py
 cd /tmp/www2027/analysis/arxiv && python make_tables.py
 ```
@@ -38,6 +39,7 @@ The scripts use the fixed root `/tmp/www2027`, which `setup_paths.sh` creates as
 | Prompting (list instruction) | `followup/run4_analysis.py` | `followup/run4_summary.json` |
 | Closed-block readout, downstream analyses | `followup/r1_closed_downstream.py` | `R1/downstream_open.json`, `R1/downstream_closed.json` |
 | Highest-bid share, surplus loss | `followup/econ_surplus_pct.py` | `followup/econ_surplus_pct.json` |
+| Surplus loss per decision and pooled in dollars, by product | `followup/econ_loss_measures.py` | `followup/econ_loss_measures.json` |
 | Size versus position | `followup/position_vs_size.py` | `position_size/position_vs_size.json` |
 | Lean under sampling | `followup/sampled_highest.py` | `followup/sampled_highest.json` |
 | Passing-over regression | `rev25/r5_passover_regression.py` | `rev25/r5_passover_regression.json` |
